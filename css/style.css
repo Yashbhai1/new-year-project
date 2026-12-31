@@ -125,3 +125,93 @@ canvas {
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(0,0,0,0.25);
 }
+
+/* Romantic Welcome Screen */
+#welcomeScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #57305f, #21152d 65%, #120d1b);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#welcomeScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-content {
+    text-align: center;
+    padding: 30px 20px;
+    color: white;
+    animation: welcomeAppear 1.2s ease;
+}
+
+.welcome-heart {
+    font-size: 65px;
+    animation: heartBeat 1.2s infinite;
+    margin-bottom: 15px;
+}
+
+.welcome-content h1 {
+    color: #ffd6e7;
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.welcome-content p {
+    color: #f5d9eb;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+#enterWithMusic {
+    border: none;
+    border-radius: 40px;
+    padding: 15px 28px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff5c9a, #a34bd6);
+    box-shadow: 0 5px 25px rgba(255, 92, 154, 0.4);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#enterWithMusic:hover {
+    transform: scale(1.06);
+}
+
+.welcome-content span {
+    display: block;
+    margin-top: 25px;
+    color: #d9b8d9;
+    font-size: 12px;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes welcomeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-content h1 {
+        font-size: 30px;
+    }
+}
