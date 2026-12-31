@@ -46,3 +46,27 @@ window.addEventListener("pagehide", () => {
     sessionStorage.setItem(TIME_KEY, music.currentTime);
 });
 
+
+// Welcome screen music button
+const enterButton = document.getElementById("enterWithMusic");
+const welcomeScreen = document.getElementById("welcomeScreen");
+
+if (enterButton && welcomeScreen) {
+    enterButton.addEventListener("click", () => {
+
+        music.play().then(() => {
+            sessionStorage.setItem("musicWasPlaying", "true");
+
+            if (musicBtn) {
+                musicBtn.textContent = "⏸ Pause Music";
+            }
+
+            welcomeScreen.classList.add("hide");
+
+        }).catch(error => {
+            console.log("Music could not play:", error);
+            enterButton.textContent = "Try Again 🎵";
+        });
+
+    });
+}
