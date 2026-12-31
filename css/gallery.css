@@ -225,3 +225,13 @@ img {
   display: block;
   box-shadow: 0 0 13px 20px solid black;
 }
+.container .card:nth-of-type(16) .info {
+    padding: 15px;
+}
+
+.container .card:nth-of-type(16) .info img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
